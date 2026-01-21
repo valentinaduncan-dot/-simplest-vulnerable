@@ -11,7 +11,8 @@
   "license": "ISC",
   "dependencies": {
     "ua-parser-js": "0.7.29",
-    "express": "^4.17.1",
+    "express": "^4.18.2",
     "lodash": "^4.17.21"
   }
 }
+
