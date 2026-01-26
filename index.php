@@ -33,9 +33,11 @@ if(isset($_GET['id'])) {
 // El siguiente código es vulnerable a XSS ya que imprime directamente en el HTML el contenido de una variable que puede ser manipulada por el usuario sin ninguna sanitización.
 if(isset($_GET['mensaje'])) {
     $mensaje = $_GET['mensaje']; // Input del usuario susceptible a XSS
-    echo "<div>$mensaje</div>"; // Vulnerable a XSS
+    // Mitigación: codificar el contenido antes de insertarlo en el cuerpo HTML para evitar XSS.
+    // Usamos htmlspecialchars con ENT_QUOTES y ENT_SUBSTITUTE y charset UTF-8.
+    echo "<div>" . htmlspecialchars($mensaje, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . "</div>";
 }
 
 // Cerrar conexión
-$conn->close();
+
 ?>
